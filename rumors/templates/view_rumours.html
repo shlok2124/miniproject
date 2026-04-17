@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="rumour-container">
+
+    <h2>All Rumours</h2>
+
+    <!-- FILTER BUTTONS -->
+<div class="filter-dropdown">
+
+    <form method="GET">
+        <select name="filter" onchange="this.form.submit()">
+            <option value="all" {% if filter_type == "all" %}selected{% endif %}>
+                All
+            </option>
+            <option value="verified" {% if filter_type == "verified" %}selected{% endif %}>
+                Verified
+            </option>
+            <option value="unverified" {% if filter_type == "unverified" %}selected{% endif %}>
+                Unverified
+            </option>
+        </select>
+    </form>
+
+</div>
+
+    <!-- SUCCESS MESSAGE -->
+    {% if messages %}
+    <div class="message-container">
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="rumour-grid">
+
+        {% for r in rumours %}
+        <div class="rumour-card">
+
+            <!-- CONTENT -->
+            <div>
+                <h3 title="{{ r.title }}">{{ r.title }}</h3>
+                <p>{{ r.description }}</p>
+
+                <span class="category">📂 {{ r.category }}</span>
+
+                <!-- STATUS -->
+                {% if r.status == "true" %}
+                    <div class="status verified">✔ Verified (Correct)</div>
+
+                {% elif r.status == "false" %}
+                    <div class="status unverified">✖ Verified (Incorrect)</div>
+
+                {% else %}
+                    <div class="status pending">⏳ Unverified</div>
+                {% endif %}
+            </div>
+
+            <!-- IMAGE -->
+            {% if r.image %}
+                <a href="{{ r.image.url }}" target="_blank">
+                    <img src="{{ r.image.url }}" alt="Rumour Image">
+                </a>
+            {% endif %}
+
+            <!-- ACTIONS -->
+            {% if user.is_superuser %}
+            <div class="actions">
+
+                {% if r.status == "pending" %}
+                <form method="POST" action="/update_status/{{ r.id }}/" class="status-form">
+                    {% csrf_token %}
+                    <button name="status" value="true" class="btn-true">✔ Correct</button>
+                    <button name="status" value="false" class="btn-false">✖ Incorrect</button>
+                </form>
+                {% endif %}
+
+                <form method="POST" action="/delete/{{ r.id }}/" class="delete-form">
+                    {% csrf_token %}
+                    <button class="btn-delete"
+                        onclick="return confirm('Delete this rumour?')">
+                        🗑 Delete
+                    </button>
+                </form>
+
+            </div>
+            {% endif %}
+
+        </div>
+        {% empty %}
+            <p>No rumours found.</p>
+        {% endfor %}
+
+    </div>
+</div>
+
+{% endblock %}

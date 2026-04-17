@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+
+{% block title %}Statistics{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* ===== DARK BACKGROUND ===== */
+body {
+    background: #0f172a;
+    color: #f1f5f9;
+}
+
+/* ===== CONTAINER ===== */
+.stats-container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* ===== TITLE ===== */
+.stats-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+/* ===== CARDS ===== */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ICON */
+.stat-card i {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* COLORS */
+.stat-card:nth-child(1) i { color: #38bdf8; }
+.stat-card:nth-child(2) i { color: #22c55e; }
+.stat-card:nth-child(3) i { color: #ef4444; }
+
+/* TEXT */
+.stat-card h3 {
+    margin: 10px 0;
+}
+
+.stat-card p {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* ===== CHART BOX ===== */
+.chart-box {
+    margin-top: 50px;
+    padding: 20px;
+    background: #1e293b;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="stats-container">
+
+    <h2 class="stats-title">📊 Statistics Dashboard</h2>
+
+    <!-- CARDS -->
+    <div class="stats-cards">
+
+        <div class="stat-card">
+            <i class="fas fa-list"></i>
+            <h3>Total Rumours</h3>
+            <p>{{ total_rumours }}</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-check-circle"></i>
+            <h3>Verified True</h3>
+            <p>{{ verified_true }}</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fas fa-times-circle"></i>
+            <h3>Verified False</h3>
+            <p>{{ verified_false }}</p>
+        </div>
+
+    </div>
+
+    <!-- BAR CHART -->
+    <div class="chart-box">
+        <canvas id="myChart"></canvas>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('myChart');
+
+new Chart(ctx, {
+    type: 'bar',   // ✅ BAR CHART
+    data: {
+        labels: ['Total', 'True', 'False'],
+        datasets: [{
+            label: 'Rumour Stats',
+            data: [
+                {{ total_rumours }},
+                {{ verified_true }},
+                {{ verified_false }}
+            ],
+            backgroundColor: [
+                '#38bdf8',  // blue
+                '#22c55e',  // green
+                '#ef4444'   // red
+            ],
+            borderRadius: 8
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#f1f5f9'
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: '#f1f5f9' }
+            },
+            y: {
+                ticks: { color: '#f1f5f9' }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

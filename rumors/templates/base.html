@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Campus Truth{% endblock %}</title>
+
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+    <nav class="navbar">
+
+        <div class="logo">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkgLleu6NHVQIe-dRz3-v-LoMx3zpV3_VzPw&s">
+            <span>Collage Rumours Verification</span>
+        </div>
+
+        <ul class="nav-links">
+
+            {% if user.is_authenticated %}
+
+                <li><a href="/dashboard/">Dashboard</a></li>
+
+                <!-- ✅ STATISTICS (for logged-in users) -->
+                <li>
+                    <a href="/statistics/">
+                        <i class="fas fa-chart-bar"></i> Statistics
+                    </a>
+                </li>
+
+                <li><a href="/logout/" class="btn-nav">Logout</a></li>
+
+            {% else %}
+
+                <li><a href="/">Home</a></li>
+
+                <!-- ✅ STATISTICS (for all users) -->
+                <li>
+                    <a href="/statistics/">
+                        <i class="fas fa-chart-bar"></i> Statistics
+                    </a>
+                </li>
+
+                <li class="dropdown">
+                    <a href="#">About</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="/#about">About Portal</a></li>
+                        <li><a href="/hiw/">How It Works</a></li>
+                        <li><a href="/wie/">Why It Exists</a></li>
+                        <li><a href="/team/">Our Team</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="#" class="btn-nav" onclick="openRoleModal()">Login</a>
+                </li>
+
+                <li>
+                    <a href="/register/" class="btn-nav">Register</a>
+                </li>
+
+            {% endif %}
+
+        </ul>
+    </nav>
+</header>
+
+<!-- ================= MESSAGES ================= -->
+{% if messages %}
+<div class="message-container">
+    {% for message in messages %}
+        <div class="message">{{ message }}</div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- ================= MAIN CONTENT ================= -->
+{% block content %}
+{% endblock %}
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="footer-content">
+        <p>© 2026 Campus Truth Portal</p>
+        <p>Developed by Students</p>
+    </div>
+</footer>
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="role-overlay" id="roleOverlay" onclick="closeRoleModal()"></div>
+
+<div class="role-modal" id="roleModal">
+    <h3>Select Login Type</h3>
+
+    <a href="/login/?role=student" class="role-btn student">
+        <i class="fas fa-user-graduate"></i> Student
+    </a>
+
+    <a href="/login/?role=admin" class="role-btn admin">
+        <i class="fas fa-user-shield"></i> Admin
+    </a>
+</div>
+
+<!-- ================= JS ================= -->
+<script>
+function openRoleModal() {
+    document.getElementById("roleOverlay").classList.add("active");
+    document.getElementById("roleModal").classList.add("active");
+}
+
+function closeRoleModal() {
+    document.getElementById("roleOverlay").classList.remove("active");
+    document.getElementById("roleModal").classList.remove("active");
+}
+</script>
+
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

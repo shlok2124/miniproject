@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Team{% endblock %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/team.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Meet Our Team</h1>
+
+    <div class="team">
+        <!-- Team Member 1 -->
+        <div class="member">
+            <img src="{% static 'images/tejas.jpg' %}" alt="Tejas Walanj">
+            <h3>Tejas Walanj</h3>
+            <p>Frontend Developer</p>
+        </div>
+
+        <!-- Team Member 2 -->
+        <div class="member">
+            <img src="{% static 'images/siddhi.jpg' %}" alt="Siddhi Shinde">
+            <h3>Siddhi Shinde</h3>
+            <p>Backend Developer</p>
+        </div>
+
+        <!-- Team Member 3 -->
+        <div class="member">
+            <img src="{% static 'images/karan.jpg' %}" alt="Karan Sonar">
+            <h3>Karan Sonar</h3>
+            <p>Database Manager</p>
+        </div>
+
+        <!-- Team Member 4 -->
+        <div class="member">
+            <img src="{% static 'images/shlok.jpg' %}" alt="Shlok Talekar">
+            <h3>Shlok Talekar</h3>
+            <p>UI/UX Developer</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

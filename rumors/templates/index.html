@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content"> 
+    <h1>Stop Rumours. Start Facts.</h1>
+    <p class="hero-subtitle">
+        A secure platform to verify and manage college-related rumours with transparency.
+    </p>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+    <h2>How It Works</h2>
+
+    <div class="card-container">
+        <div class="card">
+            <i class="fas fa-edit icon"></i>
+            <h3>Submit Rumour</h3>
+            <p>Students report unverified campus information securely and anonymously.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-lock icon"></i>
+            <h3>Admin Verification</h3>
+            <p>Authorized administrators review and verify the submitted rumour.</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-check-circle icon"></i>
+            <h3>Publish Result</h3>
+            <p>Verified results are published to eliminate misinformation.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About the Portal</h2>
+
+    <p>
+        The College Rumour Verification Portal is developed to combat misinformation 
+        within the campus.
+    </p>
+
+    <div class="about-images">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4">
+        <img src="https://images.unsplash.com/photo-1699347914988-c61ec13c99c5">
+        <img src="https://plus.unsplash.com/premium_photo-1661877737564-3dfd7282efcb">
+    </div>
+</section>
+
+{% endblock %}

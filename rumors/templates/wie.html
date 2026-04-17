@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Why It Exists{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/wie.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>Why This Portal Exists</h1>
+
+    <div class="content">
+        <p>
+            In college campuses, rumours spread quickly through social media.
+        </p>
+
+        <p>
+            This portal is created to stop misinformation and provide verified truth.
+        </p>
+
+        <p>
+            Students deserve accurate information — not confusion.
+        </p>
+    </div>
+</div>
+
+{% endblock %}

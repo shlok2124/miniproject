@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}How It Works{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/hiw.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h1>How It Works</h1>
+
+    <div class="steps">
+        <div class="step">
+            <h2>1️⃣ Submit Rumour</h2>
+            <p>Students anonymously submit rumours through the portal.</p>
+        </div>
+
+        <div class="step">
+            <h2>2️⃣ Admin Review</h2>
+            <p>Admins verify the rumour by checking facts and sources.</p>
+        </div>
+
+        <div class="step">
+            <h2>3️⃣ Verification Status</h2>
+            <p>Rumour is marked as Verified, False, or Pending.</p>
+        </div>
+
+        <div class="step">
+            <h2>4️⃣ Public Display</h2>
+            <p>Verified results are shown publicly.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

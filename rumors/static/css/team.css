@@ -1,0 +1,97 @@
+/* ================= CONTAINER ================= */
+.container {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* ================= TITLE ================= */
+.container h1 {
+    font-size: 36px;
+    color: #1b3c73;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.container h1::after {
+    content: "";
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(135deg, #ff8c32, #ffb347);
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 5px;
+}
+
+/* ================= TEAM GRID ================= */
+.team {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+/* ================= MEMBER CARD ================= */
+.member {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    position: relative;
+}
+
+/* Hover Effect */
+.member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* ================= PROFILE IMAGE (OPTIONAL) ================= */
+.member::before {
+    content: "";
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #1b3c73, #2456a6);
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px;
+}
+
+/* ================= NAME ================= */
+.member h3 {
+    font-size: 18px;
+    color: #1b3c73;
+    margin-bottom: 5px;
+}
+
+/* ================= ROLE ================= */
+.member p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* ================= HOVER BORDER EFFECT ================= */
+.member::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.member:hover::after {
+    border-color: #1b3c73;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .container {
+        margin: 40px 15px;
+    }
+
+    .container h1 {
+        font-size: 28px;
+    }
+}

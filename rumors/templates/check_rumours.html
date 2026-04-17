@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Check Rumour</h2>
+
+<div class="card" style="max-width:600px; margin:auto;">
+    <form method="POST">
+        {% csrf_token %}
+
+        <textarea name="text" placeholder="Enter rumour"
+            style="width:100%; padding:10px; margin-bottom:10px;"></textarea>
+
+        <button style="width:100%; padding:10px; background:#f59e0b; border:none;">
+            Check
+        </button>
+    </form>
+
+    {% if result %}
+        <div style="margin-top:15px;">
+            {{ result }}
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

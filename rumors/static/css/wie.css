@@ -1,0 +1,70 @@
+/* ================= PAGE CONTAINER ================= */
+.container {
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+/* ================= TITLE ================= */
+.container h1 {
+    font-size: 36px;
+    color: #1b3c73;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* underline effect */
+.container h1::after {
+    content: "";
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(135deg, #ff8c32, #ffb347);
+    display: block;
+    margin: 10px auto 0;
+    border-radius: 5px;
+}
+
+/* ================= CONTENT ================= */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ================= TEXT BLOCK ================= */
+.content p {
+    background: #f8faff;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #444;
+    line-height: 1.7;
+    transition: 0.3s ease;
+    border-left: 4px solid #1b3c73;
+}
+
+/* hover effect */
+.content p:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .container {
+        margin: 40px 15px;
+        padding: 25px;
+    }
+
+    .container h1 {
+        font-size: 28px;
+    }
+
+    .content p {
+        font-size: 15px;
+    }
+}

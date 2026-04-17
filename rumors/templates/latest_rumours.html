@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Latest Rumours</h2>
+
+{% for r in rumours %}
+<div class="card" style="margin-bottom:15px;">
+    <h5>{{ r.title }}</h5>
+    <p>{{ r.description }}</p>
+</div>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Rumour{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2 class="form-title">Add Rumour</h2>
+
+    <div class="form-card">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button class="btn-submit">
+                Submit Rumour
+            </button>
+        </form>
+    </div>
+
+</div>
+
+{% endblock %}
