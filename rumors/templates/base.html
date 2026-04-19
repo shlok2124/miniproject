@@ -7,13 +7,13 @@
 
     <title>{% block title %}Campus Truth{% endblock %}</title>
 
-    <!-- Global CSS -->
+    <!-- GLOBAL CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
-    <!-- Page-specific CSS -->
+    <!-- PAGE CSS -->
     {% block extra_css %}{% endblock %}
 
-    <!-- Icons -->
+    <!-- ICONS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
@@ -23,31 +23,33 @@
 <header>
     <nav class="navbar">
 
+        <!-- LOGO -->
         <div class="logo">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkgLleu6NHVQIe-dRz3-v-LoMx3zpV3_VzPw&s">
-            <span>Collage Rumours Verification</span>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkgLleu6NHVQIe-dRz3-v-LoMx3zpV3_VzPw&s" alt="logo">
+            <span>College Rumours Verification</span>
         </div>
 
-        <ul class="nav-links">
+        <!-- NAV LINKS -->
+        <ul class="nav-links" id="navLinks">
 
             {% if user.is_authenticated %}
 
                 <li><a href="/dashboard/">Dashboard</a></li>
 
-                <!-- ✅ STATISTICS (for logged-in users) -->
                 <li>
                     <a href="/statistics/">
                         <i class="fas fa-chart-bar"></i> Statistics
                     </a>
                 </li>
 
-                <li><a href="/logout/" class="btn-nav">Logout</a></li>
+                <li>
+                    <a href="/logout/" class="btn-nav">Logout</a>
+                </li>
 
             {% else %}
 
                 <li><a href="/">Home</a></li>
 
-                <!-- ✅ STATISTICS (for all users) -->
                 <li>
                     <a href="/statistics/">
                         <i class="fas fa-chart-bar"></i> Statistics
@@ -65,7 +67,7 @@
                 </li>
 
                 <li>
-                    <a href="#" class="btn-nav" onclick="openRoleModal()">Login</a>
+                    <a href="/login/" class="btn-nav">Login</a>
                 </li>
 
                 <li>
@@ -75,6 +77,12 @@
             {% endif %}
 
         </ul>
+
+        <!-- ================= MOBILE MENU ICON ================= -->
+        <div class="menu-icon" onclick="toggleMenu()">
+            <i class="fas fa-ellipsis-v"></i>
+        </div>
+
     </nav>
 </header>
 
@@ -87,7 +95,7 @@
 </div>
 {% endif %}
 
-<!-- ================= MAIN CONTENT ================= -->
+<!-- ================= PAGE CONTENT ================= -->
 {% block content %}
 {% endblock %}
 
@@ -99,31 +107,10 @@
     </div>
 </footer>
 
-<!-- ================= LOGIN MODAL ================= -->
-<div class="role-overlay" id="roleOverlay" onclick="closeRoleModal()"></div>
-
-<div class="role-modal" id="roleModal">
-    <h3>Select Login Type</h3>
-
-    <a href="/login/?role=student" class="role-btn student">
-        <i class="fas fa-user-graduate"></i> Student
-    </a>
-
-    <a href="/login/?role=admin" class="role-btn admin">
-        <i class="fas fa-user-shield"></i> Admin
-    </a>
-</div>
-
 <!-- ================= JS ================= -->
 <script>
-function openRoleModal() {
-    document.getElementById("roleOverlay").classList.add("active");
-    document.getElementById("roleModal").classList.add("active");
-}
-
-function closeRoleModal() {
-    document.getElementById("roleOverlay").classList.remove("active");
-    document.getElementById("roleModal").classList.remove("active");
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
 }
 </script>
 

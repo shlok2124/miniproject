@@ -1,45 +1,53 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Team{% endblock %}
-{% load static %}
 
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/team.css' %}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 {% endblock %}
 
 {% block content %}
 
 <div class="container">
     <h1>Meet Our Team</h1>
+    <p class="subtitle">The people behind the College Rumour Verification Portal</p>
 
     <div class="team">
-        <!-- Team Member 1 -->
+
         <div class="member">
-            <img src="{% static 'images/tejas.jpg' %}" alt="Tejas Walanj">
+            <div class="img-box">
+                <img src="{% static 'images/tejas.jpeg' %}" alt="Tejas Walanj">
+            </div>
             <h3>Tejas Walanj</h3>
             <p>Frontend Developer</p>
         </div>
 
-        <!-- Team Member 2 -->
         <div class="member">
-            <img src="{% static 'images/siddhi.jpg' %}" alt="Siddhi Shinde">
+            <div class="img-box">
+                <img src="{% static 'images/karan.jpeg' %}" alt="Karan Sonar">
+            </div>
+            <h3>Karan Sonar</h3>
+            <p>Backend Developer</p>
+        </div>
+
+        <div class="member">
+            <div class="img-box">
+                <img src="{% static 'images/siddhi.jpeg' %}" alt="Siddhi Shinde">
+            </div>
             <h3>Siddhi Shinde</h3>
             <p>Backend Developer</p>
         </div>
 
-        <!-- Team Member 3 -->
         <div class="member">
-            <img src="{% static 'images/karan.jpg' %}" alt="Karan Sonar">
-            <h3>Karan Sonar</h3>
+            <div class="img-box">
+                <img src="{% static 'images/shlok.jpeg' %}" alt="Shlok Talekar">
+            </div>
+            <h3>Shlok Talekar</h3>
             <p>Database Manager</p>
         </div>
 
-        <!-- Team Member 4 -->
-        <div class="member">
-            <img src="{% static 'images/shlok.jpg' %}" alt="Shlok Talekar">
-            <h3>Shlok Talekar</h3>
-            <p>UI/UX Developer</p>
-        </div>
     </div>
 </div>
 

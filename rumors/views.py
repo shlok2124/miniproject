@@ -21,7 +21,7 @@ def home(request):
 
 # ✅ ADD RUMOUR (ONLY ADMIN)
 @login_required
-@user_passes_test(is_admin)
+# @user_passes_test(is_admin)
 def add_rumour(request):
     if request.method == 'POST':
         form = RumourForm(request.POST, request.FILES)
@@ -104,12 +104,32 @@ def register_view(request):
         username = request.POST.get('username')
         email = request.POST.get('email')
         password = request.POST.get('password')
+        confirm_password = request.POST.get('confirm_password')
+
+        # 🔥 Validation
+        if not username or not email or not password:
+            return render(request, 'register.html', {'error': 'All fields are required'})
+
+        if password != confirm_password:
+            return render(request, 'register.html', {'error': 'Passwords do not match'})
 
         if User.objects.filter(username=username).exists():
             return render(request, 'register.html', {'error': 'Username already exists'})
 
-        User.objects.create_user(username=username, email=email, password=password)
-        return redirect('login')
+        if User.objects.filter(email=email).exists():
+            return render(request, 'register.html', {'error': 'Email already registered'})
+
+        # ✅ Create user
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        # 🔥 Auto login after register
+        login(request, user)
+
+        return redirect('dashboard')
 
     return render(request, 'register.html')
 
@@ -200,4 +220,26 @@ def statistics(request):
         'total_rumours': total_rumours,
         'verified_true': verified_true,
         'verified_false': verified_false,
+    })
+
+
+# statistics
+from django.db.models import Count
+from .models import Rumour
+
+def statistics(request):
+
+    total_rumours = Rumour.objects.count()
+
+    verified_true = Rumour.objects.filter(status="true").count()
+
+    verified_false = Rumour.objects.filter(status="false").count()
+
+    pending = Rumour.objects.filter(status="pending").count()
+
+    return render(request, 'statistics.html', {
+        'total_rumours': total_rumours,
+        'verified_true': verified_true,
+        'verified_false': verified_false,
+        'pending': pending,
     })
